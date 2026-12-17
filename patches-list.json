@@ -1,0 +1,718 @@
+{
+  "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
+  "version": "1.4.0",
+  "patches": [
+    {
+      "name": "Block popup ads",
+      "description": "Blocks fullscreen promotions (\"Pendragon\" messages) shown when opening the app.",
+      "default": true,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1ED760",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Change package name",
+      "description": "Changes the package name and app name so the patched app can be installed alongside the original Spotify app.",
+      "default": false,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1ED760",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "packageName",
+          "title": "Package name",
+          "description": "The package name of the patched app. It must differ from the original one.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "com.spotify.music.morphe",
+          "values": {
+            "Default": "com.spotify.music.morphe"
+          }
+        },
+        {
+          "key": "appName",
+          "title": "App name",
+          "description": "The name shown in the launcher.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "Spotify Morphe",
+          "values": {
+            "Default": "Spotify Morphe"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clean sharing links",
+      "description": "Removes sharing identifiers and marketing parameters from open.spotify.com links. Keeps playback timestamps, context, and other parameters.",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#1DB954",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": {
+                "ARM64_V8A": 148916300
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Custom theme",
+      "description": "Applies a custom theme. Defaults to an AMOLED theme with a pure black background.",
+      "default": false,
+      "category": null,
+      "dependencies": [
+        "ResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1ED760",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "backgroundColor",
+          "title": "Background color",
+          "description": "The main background color, as #RRGGBB or #AARRGGBB.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "#FF000000",
+          "values": {
+            "AMOLED black": "#FF000000",
+            "Stock": "#FF121212"
+          }
+        },
+        {
+          "key": "backgroundColorSecondary",
+          "title": "Secondary background color",
+          "description": "The color of cards, sheets and other elevated surfaces, as #RRGGBB or #AARRGGBB.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "#FF121212",
+          "values": {
+            "Dark gray": "#FF121212",
+            "Stock": "#FF1F1F1F"
+          }
+        },
+        {
+          "key": "accentColor",
+          "title": "Accent color",
+          "description": "The accent color of buttons and highlights, as #RRGGBB or #AARRGGBB.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "#FF1ED760",
+          "values": {
+            "Stock": "#FF1ED760"
+          }
+        },
+        {
+          "key": "accentColorPressed",
+          "title": "Pressed accent color",
+          "description": "The accent color of pressed buttons, as #RRGGBB or #AARRGGBB.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "#FF1ABC54",
+          "values": {
+            "Stock": "#FF1ABC54"
+          }
+        },
+        {
+          "key": "darkPlayer",
+          "title": "Dark player",
+          "description": "Uses the background color in the full screen player and the secondary background color in the mini player, instead of the color of the cover art.",
+          "required": true,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Diagnose Spotify client",
+      "description": "Logs signing-certificate queries and integrity-request outcomes without changing them. Does not log authentication tokens or account data. Experimental diagnostic, not a playback fix.",
+      "default": false,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1ED760",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable ad breaks",
+      "description": "Disables the ad slots that play ads between songs. Experimental.",
+      "default": false,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1ED760",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Fix third party launchers widgets",
+      "description": "Allows the Spotify widgets to be added to third party launchers.",
+      "default": true,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1ED760",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Home and Browse ads",
+      "description": "Hides image and video brand-ad sections on Home and Browse. Does not suppress audio ads, player ads, or upgrade prompts. Experimental.",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#1DB954",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": {
+                "ARM64_V8A": 148916300
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Premium tab",
+      "description": "Removes the \"Premium\" tab from the bottom navigation bar.",
+      "default": false,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1ED760",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Premium tab",
+      "description": "Hides the Premium navigation tab. Change this in Spicetify settings, then restart Spotify. Does not change your subscription or remove other ads.",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#1DB954",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": {
+                "ARM64_V8A": 148916300
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide ad sections",
+      "description": "Removes brand ad sections from the home and search page.",
+      "default": false,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1ED760",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide ad views",
+      "description": "Hides ad banners, ad labels, ad overlay controls, the ad player and the audio and embedded ad layouts of the now playing view.",
+      "default": false,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1ED760",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide context menu upsells",
+      "description": "Removes \"Premium\" entries from the context menus of songs, albums and playlists.",
+      "default": false,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1ED760",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide player ad cards",
+      "description": "Hides image brand-ad cards and embedded ad pages in Now Playing. Does not suppress audio ads or other player overlays. Experimental.",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#1DB954",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": {
+                "ARM64_V8A": 148916300
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide playlist ads",
+      "description": "Removes ads embedded into playlists.",
+      "default": true,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1ED760",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide video ads",
+      "description": "Disables the video ad plugin of the now playing view.",
+      "default": true,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1ED760",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Local files from a server",
+      "description": "Streams audio from an HTTPS WebDAV folder or Jellyfin music library into Local Files and Your Library. Configure the server in Spicetify settings; playback needs Spotify's Local audio files setting. Experimental; requires byte-range support. Not available for root mount installs.",
+      "default": false,
+      "category": null,
+      "dependencies": [
+        "BytecodePatch",
+        "ResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#1DB954",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": {
+                "ARM64_V8A": 148916300
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Mute audio ads",
+      "description": "Mutes the music stream while an audio ad plays and restores the volume afterwards. Enabling \"Device broadcast status\" in the Spotify settings improves the ad detection.",
+      "default": true,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1ED760",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Pin shortcuts on Home",
+      "description": "Pick playlists, albums or Liked Songs to pin first on Home, or turn on Show only my pins to hide Spotify's other shortcuts. Pins are saved on this device; restart Spotify after changing them.",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "BytecodePatch",
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#1DB954",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": {
+                "ARM64_V8A": 148916300
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Sanitize sharing links",
+      "description": "Removes the tracking parameters (si, utm_source) from shared and copied links.",
+      "default": false,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1ED760",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Spicetify extensions",
+      "description": "Adds Android versions of Spicetify extensions to the Spicetify Marketplace's Extensions tab, in Spicetify settings, each off until you turn it on. Trash Bin skips the songs and artists you throw away, Play a random song adds a Random pill on Home, Shuffle+ plays in a truly random order from a long press on Now Playing's shuffle button or a playlist's menu, and Hide podcasts hides podcasts and episodes, and audiobooks unless you turn that off. Also: WikiFy, What It Means, YT Video, Extended copy, Image opener, Display full Album date, What's That Genre?, WhoAdded, Find Duplicates, Auto Skip, Skip by duration, Skip after timestamp, AI Band Blocker, Basify, SkipStats, Session Stats, Star Ratings, Writeify, Playlists with this song, Playlist intersection, Find duplicate tracks, All of Artist, Play without Context, Context Switcher, LuckyLP, Autoplay, Weighted Playlists, Bookmark, Loopy Loop, Skip song part, Play Next and Queue Time.",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "BytecodePatch",
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#1DB954",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": {
+                "ARM64_V8A": 148916300
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Theme colors",
+      "description": "Choose a theme, such as OLED, or your own colors in Spicetify settings. Requires Android 11 or later. Some screens and hardcoded colors keep Spotify's colors.",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "BytecodePatch",
+        "ResourcePatch",
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#1DB954",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": {
+                "ARM64_V8A": 148916300
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    }
+  ]
+}

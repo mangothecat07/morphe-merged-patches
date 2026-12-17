@@ -18,8 +18,8 @@ private const val TAB_COUNT = 5
 
 @Suppress("unused")
 val hidePremiumTabPatch = bytecodePatch(
-    name = "Hide Premium tab",
-    description = "Removes the \"Premium\" tab from the bottom navigation bar.",
+    name = "Hide Premium tab (Pablobaro)",
+    description = "Removes the \"Premium\" tab from the bottom navigation bar. Duplicate of the Spicetify patch, disabled by default.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_SPOTIFY)

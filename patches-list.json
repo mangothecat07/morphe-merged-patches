@@ -309,33 +309,6 @@
     },
     {
       "name": "Hide Premium tab",
-      "description": "Removes the \"Premium\" tab from the bottom navigation bar.",
-      "default": false,
-      "category": null,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "com.spotify.music",
-          "name": "Spotify",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": "#1ED760",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "9.2.4.2644",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Hide Premium tab",
       "description": "Hides the Premium navigation tab. Change this in Spicetify settings, then restart Spotify. Does not change your subscription or remove other ads.",
       "default": true,
       "category": null,
@@ -356,6 +329,33 @@
               "versionCodes": {
                 "ARM64_V8A": 148916300
               },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Premium tab (Pablobaro)",
+      "description": "Removes the \"Premium\" tab from the bottom navigation bar. Duplicate of the Spicetify patch, disabled by default.",
+      "default": false,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.spotify.music",
+          "name": "Spotify",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1ED760",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.2.4.2644",
+              "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
               "description": null
